@@ -109,3 +109,7 @@ body *:not(svg):not(svg *):not(code):not(pre){font-family:"Pretendard Variable",
 @media (max-width:720px){.gdr-subnav__in{padding:0 16px;gap:20px;justify-content:center;overflow-x:auto}.gdr-subnav a{font-size:13px}}
 
 .gdr-header:has(+ .gdr-subnav){box-shadow:none}
+
+/* 제품 상세: 서브메뉴와 본문 사이 여백 */
+.gdr-subnav + main .product-summary__root{margin-top:40px}
+@media (max-width:720px){.gdr-subnav + main .product-summary__root{margin-top:24px}}
