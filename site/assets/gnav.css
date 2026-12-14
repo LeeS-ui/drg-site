@@ -74,18 +74,27 @@
 
 body{word-break:keep-all;overflow-wrap:break-word}
 
-/* 헤더 하위 메뉴 (페이지 구분) */
-.gdr-header__item { position: relative; display: flex; align-items: center; height: 80px; }
-.gdr-header__menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); min-width: 150px; background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 8px; display: none; flex-direction: column; z-index: 60; }
+/* 헤더 하위 메뉴 (Figma Header 컴포넌트): 단어에 마우스를 올리면 초록 바가 열림 */
+.gdr-header{gap:38px}
+.gdr-header__nav{gap:22px}
+.gdr-header__link{justify-content:center}
+.gdr-header__nav>:nth-child(1) .gdr-header__link{min-width:28px}
+.gdr-header__nav>:nth-child(2) .gdr-header__link{min-width:60px}
+.gdr-header__nav>:nth-child(3){min-width:52px}
+.gdr-header__nav>:nth-child(4){min-width:78px}
+.gdr-header__item { display: flex; align-items: center; height: 80px; }
+.gdr-header__menu { position: absolute; top: 80px; left: 0; right: 0; height: 42px; padding: 0 40px 0 160px; background: #5b8e7a; display: none; align-items: center; gap: 18px; z-index: 60; }
 .gdr-header__item:hover .gdr-header__menu, .gdr-header__item:focus-within .gdr-header__menu { display: flex; }
-.gdr-header__menu a { padding: 10px 14px; font-size: 14px; font-weight: 500; color: #262626; white-space: nowrap; border-radius: 8px; text-decoration: none; }
-.gdr-header__menu a:hover { background: #eff8f7; color: #005031; }
-@media (max-width: 720px) { .gdr-header__item { height: 64px; } .gdr-header__menu { display: none !important; } }
+.gdr-header__menu a { display: flex; align-items: center; height: 42px; font-size: 14px; line-height: 17px; font-weight: 200; color: #fff; white-space: nowrap; text-decoration: none; }
+.gdr-header__menu a:hover, .gdr-header__menu a:focus-visible { font-weight: 700; }
+@media (max-width: 720px) { .gdr-header__item { height: 64px; } .gdr-header__menu { display: none !important; } .gdr-header{gap:16px} .gdr-header__nav{gap:16px} .gdr-header__nav>*, .gdr-header__nav .gdr-header__link{min-width:0!important} }
+@media (max-width: 520px) { .gdr-header__nav{gap:12px} }
 
-/* 서브페이지: 선택된 메뉴만 강조, 나머지는 회색 Light */
-.gdr-header--sub .gdr-header__link { color: #737373; font-weight: 300; }
-.gdr-header--sub .gdr-header__link.is-active { color: #005031; font-weight: 700; }
-.gdr-header--sub .gdr-header__link:hover { color: #005031; }
+/* 서브페이지: 선택된 메뉴만 굵은 초록, 나머지는 회색 */
+.gdr-header--sub .gdr-header__link { color: #737373; font-weight: 400; }
+.gdr-header--sub .gdr-header__link.is-active { color: #005031; font-weight: 600; font-size: 16px; }
+.gdr-header__link:hover, .gdr-header__item:hover>.gdr-header__link, .gdr-header__link:focus-visible { color: #005031; font-weight: 700; font-size: 16px; }
+@media (max-width: 520px) { .gdr-header__link:hover, .gdr-header__item:hover>.gdr-header__link, .gdr-header--sub .gdr-header__link.is-active { font-size: 13px; } }
 
 /* Pretendard (한글 기본 폰트, 사이트에 포함) */
 @font-face{font-family:"Pretendard Variable";src:url("PretendardVariable.woff2") format("woff2-variations"),url("PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
@@ -100,13 +109,11 @@ body *:not(svg):not(svg *):not(code):not(pre){font-family:"Pretendard Variable",
 .product-summary__thumbnails_img{width:100%;height:100%;object-fit:cover!important}
 
 /* 하위 메뉴(서브페이지) 바 */
-.gdr-subnav{position:sticky;top:80px;z-index:49;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);font-family:"Pretendard Variable",Pretendard,sans-serif}
-.gdr-subnav__in{max-width:1280px;margin:0 auto;padding:0 40px;display:flex;justify-content:center;gap:40px}
-.gdr-subnav a{position:relative;display:block;padding:10px 0 10px;font-size:14px;line-height:22px;font-weight:500;color:#737373;text-decoration:none;white-space:nowrap}
-.gdr-subnav a:hover{color:#005031}
-.gdr-subnav a.is-active{color:#005031;font-weight:700}
-.gdr-subnav a.is-active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#005031}
-@media (max-width:720px){.gdr-subnav__in{padding:0 16px;gap:20px;justify-content:center;overflow-x:auto}.gdr-subnav a{font-size:13px}}
+.gdr-subnav{position:sticky;top:80px;z-index:49;background:#5b8e7a;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.gdr-subnav__in{height:42px;padding:0 40px 0 160px;display:flex;align-items:center;gap:18px}
+.gdr-subnav a{display:flex;align-items:center;height:42px;font-size:14px;line-height:17px;font-weight:200;color:#fff;text-decoration:none;white-space:nowrap}
+.gdr-subnav a:hover,.gdr-subnav a.is-active{font-weight:700}
+@media (max-width:720px){.gdr-subnav__in{padding:0 16px;gap:18px;overflow-x:auto}.gdr-subnav a{font-size:13px}}
 
 .gdr-header:has(+ .gdr-subnav){box-shadow:none}
 
